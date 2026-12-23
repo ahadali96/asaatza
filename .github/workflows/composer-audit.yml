@@ -1,0 +1,19 @@
+# Every day at 16:00 PKT, the same composer audit the Docker build runs, so an advisory
+# published since the last deploy is seen before the next push (a failed run emails the
+# person who pushed this file). Run it any time: Actions > Composer audit > Run workflow.
+name: Composer audit
+
+on:
+  schedule:
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: composer audit --no-dev --locked --abandoned=report --no-interaction
